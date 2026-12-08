@@ -29,51 +29,12 @@ The **terminal-colors** package solves this by decoupling your terminal buffers 
 
 ## Installation
 
-### use-package and :vc (Built-in feature in Emacs version >= 30)
+### Installation from MELPA
 
-To install *terminal-colors* with `use-package` and `:vc` (Emacs >= 30):
+To install *terminal-colors* with `use-package`:
 
 ```emacs-lisp
 (use-package terminal-colors
-  :vc (:url "https://github.com/jamescherti/terminal-colors.el"
-       :rev :newest)
-  :config
-  ;; Builtin themes:
-  ;;   gnome-terminal-tango-dark (default)
-  ;;   gnome-terminal-tango-light
-  ;;   konsole-white-on-black
-  ;;   terminator-tango
-  ;;   terminator-rxvt
-  ;;   terminator-ambience
-  ;;   terminator-solarized
-  ;;   terminator-gruvbox-dark
-  ;;   terminator-gruvbox-light
-  ;;   dracula
-  (setq terminal-colors-default-theme "gnome-terminal-tango-dark")
-
-  (with-eval-after-load 'vterm
-    (terminal-colors-vterm-mode 1))
-
-  (with-eval-after-load 'eat
-    (terminal-colors-eat-mode 1))
-
-  (with-eval-after-load 'term
-    (terminal-colors-term-mode 1)))
-```
-
-### Alternative: use-package and straight (Emacs version < 30)
-
-To install *terminal-colors* with `straight.el`:
-
-Step 1: If it has not already been done, [add the straight.el bootstrap code](https://github.com/radian-software/straight.el?tab=readme-ov-file#getting-started) to your init file.
-
-Step 2: Add the following code to the Emacs init file:
-```emacs-lisp
-(use-package terminal-colors
-  :straight (terminal-colors
-             :type git
-             :host github
-             :repo "jamescherti/terminal-colors.el")
   :config
   ;; Builtin themes:
   ;;   gnome-terminal-tango-dark (default)
